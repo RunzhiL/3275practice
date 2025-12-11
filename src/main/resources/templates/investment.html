@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Investment</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h1>Project table of customer number<span th:text="${customer.customerNumber}"></span></h1>
+    <h1>Name: <span th:text="${customer.customerName}"></span></h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Starting Amount</th>
+                <th>Interest</th>
+                <th>Ending Balance</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="row : ${rows}">
+                <td th:text="'$' +${row.year}"></td>
+                <td th:text="'$' +${#numbers.formatDecimal(row.starting, 1, 2)}"></td>
+                <td th:text="'$' +${#numbers.formatDecimal(row.interest, 1, 2)}"></td>
+                <td th:text="'$' +${#numbers.formatDecimal(row.ending, 1, 2)}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/" class="btn btn-primary">Submit</a>
+
+</body>
+</html>

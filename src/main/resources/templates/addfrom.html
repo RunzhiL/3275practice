@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Customer</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h2>Add an Entry</h2>
+    <form method="post">
+        <div class="form-group">
+            <label for="number">Customer Number</label>
+            <input id="number" name="customerNumber" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="name">Customer Name</label>
+            <input id="name" name="customerName" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="deposit">Initial Deposit</label>
+            <input id="deposit" name="deposit" class="form-control" type="number" required>
+        </div>
+        <div class="form-group">
+            <label for="years">Number of Years</label>
+            <input id="years" name="years" class="form-control" type="number" required>
+        </div>
+        <div class="form-group">
+            <label for="stype">Savings Type</label>
+            <select id="stype" name="savingsType" class="form-control" required>
+                <option value="Savings-Deluxe">Savings-Deluxe</option>
+                <option value="Savings-Regular">Savings-Regular</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Submit</button>
+    </form>
+</body>
+</html>

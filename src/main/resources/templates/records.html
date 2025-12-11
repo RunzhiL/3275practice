@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Records</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h1>Savings Investment Record</h1>
+    <p class="text-danger" th:if="${param.error}">The record you are trying to add is already existing. Choose a different customer number.</p>
+    <p>The following are the savings records...</p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Customer Number</th>
+                <th>Customer Name</th>
+                <th>Customer Deposit</th>
+                <th>Number of Years</th>
+                <th>Saving type</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="c : ${customers}">
+                <td th:text="${c.customerNumber}"></td>
+                <td th:text="${c.customerName}"></td>
+                <td th:text="${c.deposit}"></td>
+                <td th:text="${c.years}"></td>
+                <td th:text="${c.savingType}"></td>
+
+                <td><a class="btn btn-primary" th:href="@{'/edit/'+${c.customerNumber}}">Edit</a></td>
+                <td><a class="btn btn-danger" th:href="@{'/delete/'+${c.customerNumber}}" onclick="return confirm('Are you sure you want to delete the record?');">Delete</a></td>
+                <td><a class="btn btn-info" th:href="@{'/project/'+${c.customerNumber}}">Projected Investment</a></td>
+<!--                primary->blue, danger->red, info->qianlan-->
+            </tr>
+        </tbody>
+    </table>
+    <a class="btn btn-success" href="/add">Add</a>
+<!--    btn btn-success shi green-->
+</body>
+</html>
